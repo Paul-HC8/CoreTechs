@@ -113,6 +113,77 @@ const ROADMAPS = [
         resources: []
       }
     ]
+  },
+  {
+    id: "cybersecurity",
+    title: "Cybersecurity",
+    summary: "From IT basics to your first security role, practiced legally in labs.",
+    stages: [
+      {
+        id: "foundations", title: "IT Foundations",
+        summary: "Learn how computers and operating systems work.",
+        overview: "Security builds on knowing how the systems you protect behave.",
+        topics: [["Hardware and operating systems", "Processes, files, users and permissions."], ["Windows basics", "Accounts, services and logs."]],
+        tip: "Set up a virtual machine to practice in.",
+        resources: []
+      },
+      {
+        id: "networking", title: "Networking",
+        summary: "Understand how data moves.",
+        overview: "Most attacks and defenses happen across a network.",
+        topics: [["TCP/IP and subnets", "Addresses, ports and protocols."], ["Common services", "DNS, DHCP, HTTP and TLS."]],
+        tip: "Capture your own traffic and explain what you see.",
+        resources: [{"label": "Wireshark docs", "url": "https://www.wireshark.org/docs/"}]
+      },
+      {
+        id: "linux-and-scripting", title: "Linux and Scripting",
+        summary: "Use the command line and automate tasks.",
+        overview: "Many security tools and servers run on Linux.",
+        topics: [["Shell", "Files, permissions and processes."], ["Python and Bash", "Small scripts to parse logs and automate checks."]],
+        tip: "Script a task you keep repeating.",
+        resources: [{"label": "OverTheWire: Bandit", "url": "https://overthewire.org/wargames/bandit/"}, {"label": "Python tutorial", "url": "https://docs.python.org/3/tutorial/"}]
+      },
+      {
+        id: "security-fundamentals", title: "Security Fundamentals",
+        summary: "Learn the core ideas of protection.",
+        overview: "These concepts guide every later decision.",
+        topics: [["CIA triad", "Confidentiality, integrity and availability."], ["Identity and access", "Authentication, MFA and least privilege."], ["Cryptography", "Hashing, encryption and certificates."]],
+        tip: "Harden your own accounts and devices first.",
+        resources: [{"label": "NIST Cybersecurity Framework", "url": "https://www.nist.gov/cyberframework"}]
+      },
+      {
+        id: "web-security", title: "Web Security",
+        summary: "Find and fix common web flaws.",
+        overview: "Web applications are a frequent target.",
+        topics: [["OWASP Top 10", "The most important web application risks."], ["Secure fixes", "How each flaw is prevented."]],
+        tip: "Test only systems you own or are allowed to test.",
+        resources: [{"label": "OWASP Top Ten", "url": "https://owasp.org/www-project-top-ten/"}, {"label": "Web Security Academy", "url": "https://portswigger.net/web-security"}]
+      },
+      {
+        id: "defense", title: "Defense and Monitoring",
+        summary: "Detect and respond to incidents.",
+        overview: "Blue team work is a common first security role.",
+        topics: [["Logs and SIEM", "Collect events and spot unusual behavior."], ["Incident response", "Prepare, contain, recover and review."]],
+        tip: "Write a short report for each practice incident.",
+        resources: [{"label": "MITRE ATT&CK", "url": "https://attack.mitre.org/"}]
+      },
+      {
+        id: "ethical-hacking", title: "Ethical Hacking",
+        summary: "Practice testing with permission.",
+        overview: "Knowing how attackers work improves defense.",
+        topics: [["Method", "Scope, discovery, testing and reporting."], ["Labs", "Use platforms built for legal practice."]],
+        tip: "Never test a target without written permission.",
+        resources: [{"label": "TryHackMe", "url": "https://tryhackme.com/"}, {"label": "Hack The Box", "url": "https://www.hackthebox.com/"}]
+      },
+      {
+        id: "certifications-and-career", title: "Certifications and Career",
+        summary: "Show your skills and apply.",
+        overview: "Employers look for evidence you can do the work.",
+        topics: [["Certification", "CompTIA Security+ is a common starting point."], ["Portfolio", "Lab write-ups and scripts."]],
+        tip: "Pick one role to aim for, such as SOC analyst.",
+        resources: [{"label": "CompTIA Security+", "url": "https://www.comptia.org/certifications/security"}]
+      }
+    ]
   }
   // To add another goal: put a comma above, then copy a { ... } block.
 ];
