@@ -149,7 +149,7 @@ const ROADMAPS = [
       ${crumbs('<a href="#roadmaps">Roadmaps</a>', esc(goal.title))}
       <h1 class="display-title">${esc(goal.title)}</h1>
       <p class="site-description">${esc(goal.summary)} Open any stage, in any order.</p>
-      <ol class="roadmap-list">
+      <ol class="roadmap-list roadmap-timeline">
         ${goal.stages.map((s, i) =>
           row(`#roadmaps/${goal.id}/${s.id}`, i + 1, `Stage ${i + 1}: ${s.title}`, s.summary)).join("")}
       </ol>

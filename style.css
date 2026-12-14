@@ -763,3 +763,22 @@ button.activity-tile.selected { border: 2px solid var(--text); box-shadow: 0 0 0
 .roadmap-pager { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 2.5rem; }
 .roadmap-pager .micro-label { display: block; }
 .roadmap-next { text-align: right; }
+
+/* Timeline: a centre line with stages branching left and right */
+.roadmap-timeline { position: relative; gap: 1rem; }
+.roadmap-timeline::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 1px); width: 2px; background: var(--border-strong); }
+.roadmap-timeline li { position: relative; width: calc(50% - 2rem); }
+.roadmap-timeline li:nth-child(even) { justify-self: end; }
+.roadmap-timeline li::before { content: ""; position: absolute; top: 50%; left: 100%; width: 2rem; height: 2px; background: var(--border-strong); }
+.roadmap-timeline li::after { content: ""; position: absolute; top: calc(50% - 5px); left: calc(100% + 2rem - 6px); width: 12px; height: 12px; border: 2px solid var(--text); border-radius: 50%; background: var(--bg); }
+.roadmap-timeline li:nth-child(even)::before { left: auto; right: 100%; }
+.roadmap-timeline li:nth-child(even)::after { left: auto; right: calc(100% + 2rem - 6px); }
+.roadmap-timeline .roadmap-row { height: 100%; }
+
+/* Phones: line moves to the left so cards keep their width */
+@media (max-width: 700px) {
+  .roadmap-timeline::before { left: 5px; }
+  .roadmap-timeline li, .roadmap-timeline li:nth-child(even) { width: auto; justify-self: stretch; margin-left: 2rem; }
+  .roadmap-timeline li::before, .roadmap-timeline li:nth-child(even)::before { left: auto; right: 100%; width: 1.6rem; }
+  .roadmap-timeline li::after, .roadmap-timeline li:nth-child(even)::after { left: -2rem; right: auto; }
+}
