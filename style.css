@@ -744,3 +744,22 @@ button.activity-tile.selected { border: 2px solid var(--text); box-shadow: 0 0 0
 .launch-button { opacity: 1; cursor: pointer; }
 .launch-button:hover { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 
+
+/* =========================================
+   13. ROADMAPS
+   ========================================= */
+.roadmap-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: .75rem; }
+.roadmap-row { display: flex; gap: 1.25rem; padding: 1.1rem 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.roadmap-row:hover { border-color: var(--text-secondary); }
+.roadmap-row strong { display: block; font-weight: 600; }
+.roadmap-row span span { color: var(--text-secondary); font-size: .9rem; }
+.roadmap-num { font: 500 .85rem var(--font-mono); color: var(--muted); padding-top: .15rem; }
+.roadmap-crumbs { margin-bottom: 1.5rem; font: .75rem var(--font-mono); color: var(--muted); }
+.roadmap-crumbs a:hover { color: var(--text); text-decoration: underline; }
+.roadmap-heading { margin: 2.25rem 0 1rem; font-size: 1.25rem; letter-spacing: -.02em; }
+.roadmap-topic { border-left: 1px solid var(--border-strong); padding-left: 1rem; margin-bottom: 1rem; }
+.roadmap-topic h3 { margin: 0; font-size: 1rem; }
+.roadmap-topic p { margin: .25rem 0 0; color: var(--text-secondary); }
+.roadmap-pager { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 2.5rem; }
+.roadmap-pager .micro-label { display: block; }
+.roadmap-next { text-align: right; }

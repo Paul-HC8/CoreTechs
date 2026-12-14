@@ -3,7 +3,7 @@
 An interactive, monochrome developer portfolio and environmental advocacy progress hub.
 
 ## Features
-- Fixed left sidebar with clickable **CT** logo and tab navigation (`Home`, `Projects`, `Activities`, `About Me`)
+- Fixed left sidebar with clickable **CT** logo and tab navigation (`Home`, `Projects`, `Activities`, `Roadmaps`, `About Me`)
 - Live monochrome **GitHub Contributions Island**
 - Light, Dark, and System theme switcher with saved preferences
 - Responsive mobile navigation with Escape-key support

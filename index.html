@@ -50,6 +50,9 @@
         <button class="nav-btn" data-tab="activities">
           <span class="nav-arrow" aria-hidden="true">→</span> activities
         </button>
+        <button class="nav-btn" data-tab="roadmaps">
+          <span class="nav-arrow" aria-hidden="true">→</span> roadmaps
+        </button>
         <button class="nav-btn" data-tab="about">
           <span class="nav-arrow" aria-hidden="true">→</span> about me
         </button>
@@ -171,9 +174,15 @@
         </div>
       </section>
 
-      <!-- 4. ABOUT ME TAB -->
+      <!-- 4. ROADMAPS TAB (content comes from roadmaps.js) -->
+      <section id="roadmaps" class="tab-section">
+        <div class="section-marker stagger-1">04 — roadmaps</div>
+        <div id="roadmapView" class="stagger-2"></div>
+      </section>
+
+      <!-- 5. ABOUT ME TAB -->
       <section id="about" class="tab-section">
-        <div class="section-marker stagger-1">04 — about me</div>
+        <div class="section-marker stagger-1">05 — about me</div>
         <h1 class="display-title stagger-1">about me</h1>
         <p class="site-description stagger-2">
           Your bio, technical skills, and sustainability mission statement will live here.
@@ -185,6 +194,7 @@
 
   <!-- Single combined JavaScript file -->
   <script src="script.js"></script>
+  <script src="roadmaps.js"></script>
 </body>
 </html>
 
