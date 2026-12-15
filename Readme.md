@@ -5,7 +5,7 @@ An interactive, monochrome developer portfolio and environmental advocacy progre
 ## Features
 - Fixed left sidebar with clickable **CT** logo and tab navigation (`Home`, `Projects`, `Activities`, `Roadmaps`, `About Me`)
 - Live monochrome **GitHub Contributions Island**
-- Light, Dark, and System theme switcher with saved preferences
+- Light, Dark, DLSU (green & white), and System theme switcher with saved preferences
 - Responsive mobile navigation with Escape-key support
 
 ## Quick Setup

@@ -1,0 +1,110 @@
+From 926a34a6254836cd23d46435ebd9888e49f6b56a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 15 Dec 2026 10:12:29 +0000
+Subject: [PATCH] Added DLSU green and white theme
+
+---
+ Readme.md  |  2 +-
+ index.html |  3 ++-
+ script.js  |  3 ++-
+ style.css  | 24 +++++++++++++++++++++++-
+ 4 files changed, 28 insertions(+), 4 deletions(-)
+
+diff --git a/Readme.md b/Readme.md
+index 5e1f834..d955c9a 100644
+--- a/Readme.md
++++ b/Readme.md
+@@ -5,7 +5,7 @@ An interactive, monochrome developer portfolio and environmental advocacy progre
+ ## Features
+ - Fixed left sidebar with clickable **CT** logo and tab navigation (`Home`, `Projects`, `Activities`, `Roadmaps`, `About Me`)
+ - Live monochrome **GitHub Contributions Island**
+-- Light, Dark, and System theme switcher with saved preferences
++- Light, Dark, DLSU (green & white), and System theme switcher with saved preferences
+ - Responsive mobile navigation with Escape-key support
+ 
+ ## Quick Setup
+diff --git a/index.html b/index.html
+index b937796..d46b0bc 100644
+--- a/index.html
++++ b/index.html
+@@ -60,12 +60,13 @@
+ 
+       <hr class="hairline" />
+ 
+-      <!-- Theme Switcher: Light / Dark / System -->
++      <!-- Theme Switcher: Light / Dark / DLSU / System -->
+       <div class="theme-group">
+         <span class="micro-label">APPEARANCE</span>
+         <div class="theme-controls" role="group" aria-label="Color theme">
+           <button class="theme-btn" data-theme-choice="light">light</button>
+           <button class="theme-btn" data-theme-choice="dark">dark</button>
++          <button class="theme-btn" data-theme-choice="dlsu">dlsu</button>
+           <button class="theme-btn" data-theme-choice="system">system</button>
+         </div>
+       </div>
+diff --git a/script.js b/script.js
+index 6c2abe2..63ee252 100644
+--- a/script.js
++++ b/script.js
+@@ -198,7 +198,7 @@ document.addEventListener("keydown", (event) => {
+ });
+ 
+ // =========================================
+-// 4. LIGHT / DARK / SYSTEM THEME SWITCHER
++// 4. LIGHT / DARK / DLSU / SYSTEM THEME SWITCHER
+ // =========================================
+ const themeButtons = document.querySelectorAll(".theme-btn");
+ const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+@@ -208,6 +208,7 @@ function applyTheme(choice) {
+     choice === "dark" || (choice === "system" && systemDarkQuery.matches);
+ 
+   document.documentElement.classList.toggle("dark", shouldUseDark);
++  document.documentElement.classList.toggle("dlsu", choice === "dlsu");
+ 
+   themeButtons.forEach((btn) => {
+     btn.classList.toggle("active", btn.getAttribute("data-theme-choice") === choice);
+diff --git a/style.css b/style.css
+index 9b3b435..1ed94c4 100644
+--- a/style.css
++++ b/style.css
+@@ -56,6 +56,28 @@
+                  drop-shadow(0 0 15px rgba(255, 255, 255, 0.75));
+ }
+ 
++/* DLSU Mode — La Salle green & white (inspired by dlsu.edu.ph) */
++:root.dlsu {
++  --bg: #f3f8f5;
++  --surface: #ffffff;
++  --surface-subtle: #e6f1ea;
++  --text: #0d2a1b;
++  --text-secondary: #2f5441;
++  --muted: #5c7d6b;
++  --border: #cfe3d6;
++  --border-strong: #a9cdb8;
++  --accent: #006b3f;
++  --accent-text: #ffffff;
++  --halftone-dot: rgba(0, 107, 63, 0.12);
++
++  /* Star Fill & Progressive Glow — DLSU green */
++  --star-color: #006b3f;
++  --star-glow-1: none;
++  --star-glow-2: drop-shadow(0 0 2px rgba(0, 107, 63, 0.3));
++  --star-glow-3: drop-shadow(0 0 4px rgba(0, 107, 63, 0.5));
++  --star-glow-4: drop-shadow(0 0 6px rgba(0, 107, 63, 0.75));
++}
++
+ /* =========================================
+    2. RESET & BASE STYLES
+    ========================================= */
+@@ -295,7 +317,7 @@ a:focus-visible {
+ 
+ .theme-controls {
+   display: grid;
+-  grid-template-columns: repeat(3, 1fr);
++  grid-template-columns: repeat(2, 1fr);
+   gap: 0.25rem;
+   padding: 0.25rem;
+   background-color: var(--surface-subtle);
+-- 
+2.43.0
+

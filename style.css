@@ -56,6 +56,28 @@
                  drop-shadow(0 0 15px rgba(255, 255, 255, 0.75));
 }
 
+/* DLSU Mode — La Salle green & white (inspired by dlsu.edu.ph) */
+:root.dlsu {
+  --bg: #f3f8f5;
+  --surface: #ffffff;
+  --surface-subtle: #e6f1ea;
+  --text: #0d2a1b;
+  --text-secondary: #2f5441;
+  --muted: #5c7d6b;
+  --border: #cfe3d6;
+  --border-strong: #a9cdb8;
+  --accent: #006b3f;
+  --accent-text: #ffffff;
+  --halftone-dot: rgba(0, 107, 63, 0.12);
+
+  /* Star Fill & Progressive Glow — DLSU green */
+  --star-color: #006b3f;
+  --star-glow-1: none;
+  --star-glow-2: drop-shadow(0 0 2px rgba(0, 107, 63, 0.3));
+  --star-glow-3: drop-shadow(0 0 4px rgba(0, 107, 63, 0.5));
+  --star-glow-4: drop-shadow(0 0 6px rgba(0, 107, 63, 0.75));
+}
+
 /* =========================================
    2. RESET & BASE STYLES
    ========================================= */
@@ -295,7 +317,7 @@ a:focus-visible {
 
 .theme-controls {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 0.25rem;
   padding: 0.25rem;
   background-color: var(--surface-subtle);

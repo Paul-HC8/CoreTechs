@@ -198,7 +198,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 // =========================================
-// 4. LIGHT / DARK / SYSTEM THEME SWITCHER
+// 4. LIGHT / DARK / DLSU / SYSTEM THEME SWITCHER
 // =========================================
 const themeButtons = document.querySelectorAll(".theme-btn");
 const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -208,6 +208,7 @@ function applyTheme(choice) {
     choice === "dark" || (choice === "system" && systemDarkQuery.matches);
 
   document.documentElement.classList.toggle("dark", shouldUseDark);
+  document.documentElement.classList.toggle("dlsu", choice === "dlsu");
 
   themeButtons.forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute("data-theme-choice") === choice);
