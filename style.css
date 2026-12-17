@@ -813,150 +813,145 @@ button.activity-tile.selected { border: 2px solid var(--text); box-shadow: 0 0 0
 
 
 /* =========================================
-   12. DLSU THEME — LAYOUT (modeled on dlsu.edu.ph)
-   Top header nav, green hero banner, square cards with a green top rule,
-   serif headings over a clean sans body.
+   12. SHARED "UNIVERSITY" LAYOUT (all themes, centered)
+   Top header nav, centered banner hero, square cards with a top rule.
+   Each theme keeps its own colors/fonts through these tokens.
    ========================================= */
-:root.dlsu .halftone-backdrop { display: none; }
+:root {
+  --hero-bg: linear-gradient(135deg, #111111 0%, #2b2b2b 100%);
+  --hero-text: #ffffff;
+  --hero-soft: rgba(255, 255, 255, 0.88);
+  --hero-chip-bg: #ffffff;
+  --hero-chip-text: #111111;
+  --hero-star: rgba(255, 255, 255, 0.07);
+  --header-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --card-shadow: 0 8px 26px rgba(0, 0, 0, 0.07);
+}
+:root.dark {
+  --hero-bg: linear-gradient(135deg, #1a1a1a 0%, #262626 100%);
+  --hero-text: #f5f5f5;
+  --hero-soft: rgba(245, 245, 245, 0.85);
+  --hero-chip-bg: #f5f5f5;
+  --hero-chip-text: #0a0a0a;
+  --hero-star: rgba(255, 255, 255, 0.05);
+  --header-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  --card-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+}
+:root.dlsu {
+  --hero-bg: linear-gradient(135deg, var(--accent-deep) 0%, var(--accent) 58%, #0a8a52 100%);
+  --hero-text: #ffffff;
+  --hero-soft: rgba(255, 255, 255, 0.94);
+  --hero-chip-bg: #ffffff;
+  --hero-chip-text: var(--accent);
+  --hero-star: rgba(255, 255, 255, 0.07);
+  --header-shadow: 0 2px 12px rgba(0, 60, 30, 0.07);
+  --card-shadow: 0 8px 26px rgba(0, 60, 30, 0.08);
+}
 
-:root.dlsu button:focus-visible,
-:root.dlsu a:focus-visible { outline-color: var(--accent); }
+.halftone-backdrop { display: none; }
 
-/* Round green "seal" logo */
-:root.dlsu .logo-btn {
+/* Round "seal" logo */
+.logo-btn {
   width: 44px;
   height: 44px;
   border-radius: 50%;
   border: 2px solid var(--accent);
   background-color: var(--accent);
-  color: #fff;
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
+  color: var(--accent-text);
   font-weight: 600;
-  letter-spacing: 0.02em;
 }
-:root.dlsu .logo-btn:hover { background-color: var(--accent-deep); border-color: var(--accent-deep); }
+.logo-btn:hover { opacity: 0.85; background-color: var(--accent); color: var(--accent-text); }
+.mobile-header { border-top: 4px solid var(--accent); }
 
-:root.dlsu .mobile-header { border-top: 4px solid var(--accent); }
-
-/* Serif headings everywhere */
-:root.dlsu .main-content :is(h1, h2, h3),
-:root.dlsu .display-title,
-:root.dlsu .card-title {
-  font-family: var(--font-serif);
-}
-:root.dlsu .tab-section > .display-title {
-  color: var(--accent);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-:root.dlsu .tab-section > .display-title::after {
+/* Centered titles with a short rule */
+.display-title,
+.section-marker,
+.site-description { text-align: center; }
+.site-description { margin-left: auto; margin-right: auto; }
+.tab-section > .display-title::after,
+#roadmapView .display-title::after {
   content: "";
   display: block;
   width: 64px;
   height: 4px;
-  margin-top: 0.9rem;
+  margin: 0.9rem auto 0;
   background: var(--accent);
 }
-:root.dlsu .section-marker {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
+.section-marker { font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 
-/* Hero banner (home) */
-:root.dlsu .hero {
+/* Hero banner (home), centered */
+.hero {
   position: relative;
   overflow: hidden;
   padding: clamp(1.75rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
   margin-bottom: 2.25rem;
-  color: #fff;
-  background: linear-gradient(135deg, var(--accent-deep) 0%, var(--accent) 58%, #0a8a52 100%);
+  text-align: center;
+  color: var(--hero-text);
+  background: var(--hero-bg);
+  border: 1px solid transparent;
 }
-:root.dlsu .hero::after {
+:root.dark .hero { border-color: var(--border-strong); }
+.hero::after {
   content: "★";
   position: absolute;
   right: -1.5rem;
   top: -4.5rem;
   font-size: 18rem;
   line-height: 1;
-  color: rgba(255, 255, 255, 0.07);
+  color: var(--hero-star);
   pointer-events: none;
 }
-:root.dlsu .hero > * { position: relative; z-index: 1; }
-:root.dlsu .hero .section-marker { color: rgba(255, 255, 255, 0.78); }
-:root.dlsu .hero .display-title {
-  color: #fff;
-  font-weight: 500;
-  font-size: clamp(2.75rem, 6vw, 4.75rem);
-  letter-spacing: -0.01em;
+.hero > * { position: relative; z-index: 1; }
+.hero .section-marker { color: var(--hero-soft); }
+.hero .display-title {
+  color: var(--hero-text);
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
 }
-:root.dlsu .hero .site-description {
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 1.15rem;
-  max-width: 58ch;
-}
-:root.dlsu .hero .chip-inverted { background: #fff; color: var(--accent); border-color: #fff; }
-:root.dlsu .hero .chip-outline { color: #fff; border-color: rgba(255, 255, 255, 0.65); }
-:root.dlsu .chip-inverted,
-:root.dlsu .chip-outline { border-radius: 2px; font-weight: 600; letter-spacing: 0.1em; }
-:root.dlsu .section-divider { display: none; }
+.hero .site-description { color: var(--hero-soft); font-size: 1.15rem; max-width: 58ch; }
+.hero .badge-row { justify-content: center; }
+.hero .chip-inverted { background: var(--hero-chip-bg); color: var(--hero-chip-text); border-color: var(--hero-chip-bg); }
+.hero .chip-outline { color: var(--hero-text); border-color: var(--hero-soft); }
+.chip-inverted,
+.chip-outline { border-radius: 2px; font-weight: 600; letter-spacing: 0.1em; }
+.section-divider { display: none; }
 
-/* Cards: square, green top rule, soft shadow */
-:root.dlsu .card {
-  border: 1px solid var(--border);
+/* Cards: square, top rule, soft shadow, centered header */
+.card {
   border-top: 4px solid var(--accent);
-  box-shadow: 0 8px 26px rgba(0, 60, 30, 0.08);
+  border-radius: 3px;
+  box-shadow: var(--card-shadow);
 }
-:root.dlsu .card-title { font-size: 1.7rem; font-weight: 500; letter-spacing: 0; color: var(--accent); }
-:root.dlsu .micro-label { font-weight: 600; letter-spacing: 0.12em; color: var(--muted); }
-:root.dlsu .mono-link {
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-}
+.island-header { justify-content: center; text-align: center; flex-direction: column; align-items: center; }
+.card-title { font-size: 1.5rem; font-weight: 500; }
+.mono-link { font-weight: 700; letter-spacing: 0.1em; color: var(--text); border-bottom-color: var(--text); }
 
-/* Quote footer */
-:root.dlsu .quote-footer { border-top: 1px solid var(--border); padding-top: 2rem; }
-:root.dlsu .quote-footer-text {
-  font-family: var(--font-serif);
-  font-style: italic;
-  color: var(--accent);
-}
+.quote-footer { border-top: 1px solid var(--border); padding-top: 2rem; text-align: center; }
 
-/* Desktop: sidebar becomes a top header bar */
+/* Desktop: sidebar becomes a centered top header bar */
 @media (min-width: 1024px) {
-  :root.dlsu .sidebar {
+  .sidebar {
     top: 0;
     right: 0;
     bottom: auto;
     width: auto;
     height: 76px;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 1.5rem;
     padding: 0 2.5rem;
-    background-color: #fff;
+    background-color: var(--surface);
     border-right: none;
     border-top: 5px solid var(--accent);
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 2px 12px rgba(0, 60, 30, 0.07);
+    box-shadow: var(--header-shadow);
   }
-  :root.dlsu .sidebar .hairline { display: none; }
-  :root.dlsu .sidebar-top { flex-direction: row; align-items: center; gap: 0.9rem; }
-  :root.dlsu .sidebar-top .micro-label {
-    font-family: var(--font-serif);
-    font-size: 1.05rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-  }
+  .sidebar .hairline { display: none; }
+  .sidebar-top { flex-direction: row; align-items: center; gap: 0.9rem; justify-self: start; }
+  .sidebar-top .micro-label { font-size: 0.7rem; }
 
-  :root.dlsu .nav-tabs { flex-direction: row; gap: 0; align-self: stretch; margin-left: 1rem; }
-  :root.dlsu .nav-btn {
+  .nav-tabs { flex-direction: row; gap: 0; align-self: stretch; justify-content: center; }
+  .nav-btn {
     width: auto;
     padding: 0 1.1rem;
     border-radius: 0;
@@ -966,25 +961,52 @@ button.activity-tile.selected { border: 2px solid var(--text); box-shadow: 0 0 0
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-  :root.dlsu .nav-btn .nav-arrow { display: none; }
-  :root.dlsu .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: transparent; }
+  .nav-btn .nav-arrow { display: none; }
+  .nav-btn.active { border-bottom-color: var(--accent); background: transparent; }
 
-  :root.dlsu .theme-group { margin: 0 0 0 auto; flex-direction: row; align-items: center; }
-  :root.dlsu .theme-group .micro-label { display: none; }
-  :root.dlsu .theme-controls { grid-template-columns: repeat(4, auto); border-radius: 2px; }
-  :root.dlsu .theme-btn {
-    padding: 0.4rem 0.7rem;
-    border-radius: 2px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
+  .theme-group { margin: 0; flex-direction: row; align-items: center; justify-self: end; }
+  .theme-group .micro-label { display: none; }
+  .theme-controls { grid-template-columns: repeat(4, auto); border-radius: 2px; }
+  .theme-btn { padding: 0.4rem 0.7rem; border-radius: 2px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 
-  :root.dlsu .main-content {
+  .main-content {
     margin-left: auto;
     margin-right: auto;
-    max-width: 1180px;
+    max-width: 1100px;
     padding: 7.5rem 2.5rem 4rem;
   }
-  :root.dlsu .tab-section { max-width: none; }
+  .tab-section { max-width: none; margin: 0 auto; }
+}
+
+/* =========================================
+   13. DLSU THEME FLAVOR (fonts + green accents)
+   ========================================= */
+:root.dlsu .main-content :is(h1, h2, h3),
+:root.dlsu .display-title,
+:root.dlsu .card-title { font-family: var(--font-serif); }
+:root.dlsu .display-title { font-weight: 500; letter-spacing: -0.01em; }
+:root.dlsu .tab-section > .display-title,
+:root.dlsu #roadmapView .display-title,
+:root.dlsu .card-title,
+:root.dlsu .section-marker { color: var(--accent); }
+:root.dlsu .hero .display-title { color: #fff; font-size: clamp(2.75rem, 6vw, 4.75rem); }
+:root.dlsu .hero .section-marker { color: rgba(255, 255, 255, 0.78); }
+:root.dlsu .logo-btn { font-family: var(--font-serif); font-size: 1.1rem; }
+:root.dlsu .logo-btn:hover { background-color: var(--accent-deep); border-color: var(--accent-deep); opacity: 1; }
+:root.dlsu .card-title { font-size: 1.7rem; }
+:root.dlsu .mono-link { color: var(--accent); border-bottom-color: var(--accent); }
+:root.dlsu .micro-label { font-weight: 600; letter-spacing: 0.12em; }
+:root.dlsu .quote-footer-text { font-family: var(--font-serif); font-style: italic; color: var(--accent); }
+:root.dlsu .nav-btn.active { color: var(--accent); }
+:root.dlsu button:focus-visible,
+:root.dlsu a:focus-visible { outline-color: var(--accent); }
+@media (min-width: 1024px) {
+  :root.dlsu .sidebar-top .micro-label {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  :root.dlsu .nav-btn { font-weight: 600; }
 }
